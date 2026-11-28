@@ -25,7 +25,7 @@ flowchart LR
   MCP -->|"notification without id, e.g. notifications/initialized"| ACK["HTTP 202, no body"]
   ERRS["Browser or server error"] --> SEN["Sentry, errors only, only when NEXT_PUBLIC_SENTRY_DSN is set"]
   DEV["Push to main"] --> CI["CI: shared ci-node + security workflows"]
-  OWN["Owner runs Vercel CLI deploy; Git link names the old repo, so a push does not deploy [ต้องยืนยัน: state from PRODUCT.md]"] --> LIVE["Live site, can lag main"]
+  DEV --> OWN["Vercel Git link deploys every push to main (verified 2026-11-28; not gated by CI)"] --> LIVE["Live site: production = main HEAD ea6a8b2"]
 ```
 
 Sources: `lib/entries.ts`, `lib/mcp.ts`, `app/api/mcp/route.ts`, `lib/site.ts`, `lib/sentry.ts`, `next.config.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
@@ -52,7 +52,7 @@ Sources: `docs/UPGRADE-PLAN.md`, `PRODUCT.md`
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | Vercel deploy ด้วย CLI เท่านั้น (Git link ชี้ repo เก่า) ทำให้ push ไป main ไม่ deploy และ live ช้ากว่า main → Vercel Git deploy ทุกครั้งที่ push ไป main | blocked | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9) |
+| G1 | Vercel deploy ด้วย CLI เท่านั้น (Git link ชี้ repo เก่า) ทำให้ push ไป main ไม่ deploy และ live ช้ากว่า main → Vercel Git deploy ทุกครั้งที่ push ไป main | done | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9); Vercel API 2026-11-28: project `bookchaowalit-giveaways-frontend` Git link → `bookchaowalit-website/marketing-giveaways-web`, production branch `main` |
 | G2 | ไม่มี export/import ทำให้ ticket หายเมื่อ reset browser → export/import rack เป็น JSON (P2) | todo | claude | `docs/UPGRADE-PLAN.md` §Backlog |
 | G3 | ไม่มี Playwright smoke test (add, search, re-stamp, remove) ใน CI → เพิ่ม smoke test เมื่อมี browser runner (P1) | todo | claude | `docs/UPGRADE-PLAN.md` §Backlog |
 | G4 | ไม่มี To-Be ของกระบวนการแอปนอกเหนือ backlog (เช่น รับ entry จริง หรือสุ่มผู้ชนะ) → owner กำหนดหรือยืนยันว่าคงเป็นเดโม | decide | owner | `PRODUCT.md` §What does not work |
@@ -60,4 +60,4 @@ Sources: `docs/UPGRADE-PLAN.md`, `PRODUCT.md`
 ## Open questions
 
 - P2 backlog เรื่อง self-host ฟอนต์ใน `docs/UPGRADE-PLAN.md` ไม่กระทบกระบวนการ จึงไม่ใส่เป็น gap
-- สถานะ deploy ตรวจจาก `PRODUCT.md` (2026-10-23) ไม่ได้ตรวจกับ Vercel [ต้องยืนยัน]
+- ไม่มีคำถามค้างเรื่อง deploy: production = main HEAD ea6a8b2 ผ่าน Vercel Git (ตรวจกับ Vercel API 2026-11-28)
