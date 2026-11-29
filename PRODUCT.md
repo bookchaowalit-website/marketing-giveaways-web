@@ -31,10 +31,7 @@ giveaway.
 ## Live URL and deploy state
 
 - Live: https://giveaways.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-giveaways-frontend` is deployed by CLI only. Its Git link names the old repository
-  (`bookchaowalit/bookchaowalit-giveaways-frontend`), so a push to `main` does not deploy. The last production deploy
-  is the CVE patch (2026-10-23 12:20, CLI, commit 613a01f); later commits (tests, Sentry, the hydration fix) stay
-  undeployed until the owner reconnects Vercel Git to this repository (owner action D9).
+- The Vercel project `bookchaowalit-giveaways-frontend` is Git-linked to this repository (production branch `main`), so a push to `main` starts a production deploy (production updates once the build succeeds) (verified 2026-11-28 via the Vercel API). Production was at commit ea6a8b2 (main HEAD, deployed via Vercel Git) on that date.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `marketing-giveaways-web`, org
   `personal-yu0`); it takes effect on the next deploy.
 

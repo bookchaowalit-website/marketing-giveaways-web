@@ -4,7 +4,7 @@ A browser-only list of giveaway entries ("tickets"): add a prize or campaign wit
 search the rack, re-stamp the status and remove tickets. It is a local CRUD demo: there is no entry collection from
 other people, no random winner draw and no results page.
 
-Live: https://giveaways.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://giveaways.bookchaowalit.com (Vercel Git deploy: a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does
 
